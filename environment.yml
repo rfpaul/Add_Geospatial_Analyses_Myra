@@ -1,0 +1,13 @@
+name: np-sva-geospatial
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - geopandas
+  - numpy
+  - pandas
+  - pyogrio
+  - pyproj
+  - rasterio
+  - requests
+  - shapely
