@@ -44,6 +44,7 @@ pip install -r requirements.txt
 | `summarize_intersecting_watersheds.py` | `Add_Intersecting_Watersheds.py` | Add intersecting watershed names/codes for configurable HUC layers. |
 | `reproject_geopackage_layers.py` | `Reproject_GPKG_Layers.py` | Reproject every layer in a GeoPackage. |
 | `export_changed_polygon_features.py` | `Updated_NP_Site_Diff_to_GPKG.py` | Filter updated polygons by an attribute text match, match them to existing polygons by a stable unique attribute, and export filtered records that are new or have changed geometry. |
+| `merge_changed_polygon_features.py` | New | Merge the changed/new export into an existing layer by dropping replaced existing records and appending changed/new records. |
 | `match_schema_and_transfer_attributes.py` | `Match_ESRI_Schema_with_Join.py` | Match an ESRI-style schema JSON and optionally transfer attributes by a join key. |
 
 ## Example Commands
@@ -106,6 +107,22 @@ python export_changed_polygon_features.py \
 Use `--filter-regex` only when the filter text should be interpreted as a
 regular expression. To match by another stable field, change `--match-field`,
 for example to `SHAPE_ID`.
+
+Merge the changed/new export back into the existing feature inventory:
+
+```bash
+python merge_changed_polygon_features.py \
+  --existing-features-file existing_sites.gpkg \
+  --existing-features-layer NPs_Flagged_for_SVAs \
+  --changed-features-file changed_sites.gpkg \
+  --changed-features-layer NPs_Flagged_for_SVAs \
+  --output-file merged_sites.gpkg \
+  --match-field MANAGED__1
+```
+
+If the changed/new layer includes `Change_Status`, the merge keeps only
+`changed_geometry` and `new_filtered_feature` records by default. Use
+`--ignore-status-field` to append every record in the changed/new layer.
 
 ## License
 
